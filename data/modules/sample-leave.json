@@ -1,0 +1,18 @@
+{
+  "id": "sample-leave",
+  "name": { "ar": "طلب إجازة (مثال)", "en": "Leave Request (sample)" },
+  "purpose": { "ar": "وحدة تجريبية: الموظف يطلب إجازة والمدير يوافق أو يرفض.", "en": "Sample module: an employee requests leave and the manager approves or rejects it." },
+  "workflow": [
+    { "ar": "الموظف يملأ الطلب.", "en": "The employee fills in the request." },
+    { "ar": "المدير يراجع الطلب.", "en": "The manager reviews it." },
+    { "ar": "عند الموافقة يُخصم من الرصيد.", "en": "On approval the balance is reduced." }
+  ],
+  "features": [
+    { "name": { "ar": "إرسال طلب", "en": "Submit request" }, "howTo": { "ar": "اختر النوع والتواريخ ثم اضغط إرسال.", "en": "Pick type and dates, then press Submit." }, "source": "sample" }
+  ],
+  "fields": [
+    { "name": "leaveType", "label": { "ar": "نوع الإجازة", "en": "Leave type" }, "meaning": { "ar": "سنوية أو مرضية.", "en": "Annual or sick." }, "required": "yes", "example": "Annual", "effect": { "ar": "يحدد الرصيد الذي يُخصم منه.", "en": "Decides which balance is reduced." }, "source": "sample", "needsConfirmation": false },
+    { "name": "startDate", "label": { "ar": "تاريخ البداية", "en": "Start date" }, "meaning": { "ar": "أول يوم إجازة.", "en": "First day of leave." }, "required": "yes", "example": "2027-01-10", "effect": { "ar": "يدخل في حساب عدد الأيام.", "en": "Used to count the days." }, "source": "sample", "needsConfirmation": false },
+    { "name": "reason", "label": { "ar": "السبب", "en": "Reason" }, "meaning": { "ar": "ملاحظة للمدير.", "en": "A note for the manager." }, "required": "unknown", "example": "", "effect": { "ar": "للمعلومية.", "en": "Informational." }, "source": "sample", "needsConfirmation": true }
+  ]
+}

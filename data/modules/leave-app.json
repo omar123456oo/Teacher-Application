@@ -1,0 +1,392 @@
+{
+  "id": "leave-app",
+  "name": {
+    "ar": "وحدة طلب الإجازات",
+    "en": "Leave Application Module"
+  },
+  "purpose": {
+    "ar": "توضيح كيفية العمل مع وحدة طلب الإجازات في نظام HMS: إعداد استحقاق الإجازات لكل موظف، تقديم ومتابعة طلبات الإجازات، والتحقق من أرصدة الإجازات.",
+    "en": "Shows users how to work with the Leave Application module in HMS: set up each employee's leave entitlement, submit and follow leave requests, and check leave balances."
+  },
+  "workflow": [
+    {
+      "ar": "1. إعداد إجازة: حدد استحقاق الموظف لفترة العقد (الإجراء 3).",
+      "en": "1. Leave Setting: Define the employee's entitlement for the contract period (Procedure 3)."
+    },
+    {
+      "ar": "2. طلب إجازة: تقديم الطلب وتتبعه (الإجراءات 6-7).",
+      "en": "2. Leave Request: Submit and track the request (Procedures 6–7)."
+    },
+    {
+      "ar": "3. الرصيد: التحقق من الرصيد والدفتر (الإجراءات 8-9).",
+      "en": "3. Balance: Check balance and ledger (Procedures 8–9)."
+    },
+    {
+      "ar": "4. المراقبة: متابعة الإجماليات في لوحة المعلومات (الإجراء 1).",
+      "en": "4. Monitor: Follow totals on the Dashboard (Procedure 1)."
+    }
+  ],
+  "features": [
+    {
+      "name": {
+        "ar": "لوحة بيانات طلب الإجازات",
+        "en": "Leave Application Dashboard"
+      },
+      "howTo": {
+        "ar": "افتح لوحة بيانات طلب الإجازات من القائمة، استخدم عوامل التصفح اختيارياً، وانقر فوق بحث أو إعادة تعيين.",
+        "en": "Open Leave Application Dashboard from the menu, (Optional) use filters, click Search or Reset."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf"
+    },
+    {
+      "name": {
+        "ar": "إعدادات الإجازات",
+        "en": "Leave Settings"
+      },
+      "howTo": {
+        "ar": "افتح إعدادات الإجازات، استخدم عوامل التصفح وأدوات الجدول، وانقر فوق إضافة جديد لإنشاء إعداد جديد.",
+        "en": "Open Leave Settings, use filters and table tools, click Add new to create a setting."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf"
+    },
+    {
+      "name": {
+        "ar": "طلبات الإجازات",
+        "en": "Leave Application Requests"
+      },
+      "howTo": {
+        "ar": "افتح طلبات الإجازات، اقرأ البطاقات الأربع، استخدم عوامل التصفح، وابحث في الجدول عن الطلب.",
+        "en": "Open Leave Application Requests, read the four cards, open Leave Filters, and find the request in the table."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf"
+    },
+    {
+      "name": {
+        "ar": "رصيد إجازات الموظف",
+        "en": "Employee Leave Balance"
+      },
+      "howTo": {
+        "ar": "افتح رصيد إجازات الموظف، استخدم عوامل التصفح أو مربع البحث للعثور على موظف، واقرأ الصف في الجدول.",
+        "en": "Open Employee Leave Balance, use filters or the search box to find an employee, read the row in the table."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf"
+    },
+    {
+      "name": {
+        "ar": "تفاصيل إجازات الموظف",
+        "en": "Employee Vacation Detail"
+      },
+      "howTo": {
+        "ar": "افتح تفاصيل إجازات الموظف، أدخل رقم ملف الموظف، اختر تاريخ البداية والنهاية، وانقر فوق إنشاء التقرير.",
+        "en": "Open Employee Vacation Detail, enter the Employee File No., choose Start Date and End Date, click Generate Report."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf"
+    }
+  ],
+  "fields": [
+    {
+      "name": "employeeFileNo",
+      "label": {
+        "ar": "رقم ملف الموظف",
+        "en": "Employee File No."
+      },
+      "meaning": {
+        "ar": "رقم ملف الموظف أو اختياره من القائمة.",
+        "en": "Type or pick the employee's file number."
+      },
+      "required": "yes",
+      "example": "F04516",
+      "effect": {
+        "ar": "يحدد الموظف المطلوب لإعداد الإجازة أو تقديم الطلب.",
+        "en": "Identifies the employee for leave setting or request."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "employeeName",
+      "label": {
+        "ar": "اسم الموظف",
+        "en": "Employee Name"
+      },
+      "meaning": {
+        "ar": "اسم الموظف ويتم تعبئته تلقائياً أو إدخاله للبحث.",
+        "en": "The name of the employee."
+      },
+      "required": "unknown",
+      "example": "Syed Faizan Faizan",
+      "effect": {
+        "ar": "يعرض اسم الموظف المرتبط بالعملية.",
+        "en": "Displays the employee name associated with the record."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "contractStartDate",
+      "label": {
+        "ar": "تاريخ بداية العقد",
+        "en": "Contract Start Date"
+      },
+      "meaning": {
+        "ar": "تاريخ بداية فترة استحقاق العقد.",
+        "en": "Start date of the contract period."
+      },
+      "required": "yes",
+      "example": "2025-11-01",
+      "effect": {
+        "ar": "يحدد تاريخ بداية الاستحقاق.",
+        "en": "Defines the start of the entitlement period."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "contractEndDate",
+      "label": {
+        "ar": "تاريخ نهاية العقد",
+        "en": "Contract End Date"
+      },
+      "meaning": {
+        "ar": "تاريخ نهاية فترة استحقاق العقد.",
+        "en": "End date of the contract period."
+      },
+      "required": "yes",
+      "example": "2026-10-31",
+      "effect": {
+        "ar": "يحدد تاريخ نهاية الاستحقاق.",
+        "en": "Defines the end of the entitlement period."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "leaveCalculationMode",
+      "label": {
+        "ar": "وضع احتساب الإجازة",
+        "en": "Leave Calculation Mode"
+      },
+      "meaning": {
+        "ar": "طريقة حساب أيام الإجازة (مثل أيام العمل).",
+        "en": "How leave days are counted (for example Work Days)."
+      },
+      "required": "yes",
+      "example": "Work Days",
+      "effect": {
+        "ar": "يحدد كيفية حساب أيام الإجازة واستبعاد عطلات نهاية الأسبوع.",
+        "en": "Determines how leave days are counted and weekends skipped."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "workingDaysPerWeek",
+      "label": {
+        "ar": "أيام العمل في الأسبوع",
+        "en": "Working Days Per Week"
+      },
+      "meaning": {
+        "ar": "عدد أيام العمل في الأسبوع.",
+        "en": "Number of working days in a week."
+      },
+      "required": "yes",
+      "example": "5",
+      "effect": {
+        "ar": "يؤثر على طريقة حساب إجمالي أيام الإجازة.",
+        "en": "Affects the calculation of working days."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "weekendDays",
+      "label": {
+        "ar": "أيام عطلة نهاية الأسبوع",
+        "en": "Weekend Days"
+      },
+      "meaning": {
+        "ar": "الأيام التي تعتبر عطلة نهاية الأسبوع عند حساب الإجازة.",
+        "en": "The days treated as weekend when counting leave."
+      },
+      "required": "yes",
+      "example": "Friday, Saturday",
+      "effect": {
+        "ar": "يتم تخطي هذه الأيام عند حساب أيام الإجازة إذا كان وضع الاحتساب أيام عمل.",
+        "en": "Skipped when counting leave days if calculation mode is Work Days."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "annualLeaveEntitlement",
+      "label": {
+        "ar": "استحقاق الإجازة السنوية (إجمالي الأيام)",
+        "en": "Annual Leave Entitlement (Total Days)"
+      },
+      "meaning": {
+        "ar": "عدد أيام الإجازة الممنوحة لفترة العقد.",
+        "en": "Number of leave days given for the period."
+      },
+      "required": "yes",
+      "example": "21.00",
+      "effect": {
+        "ar": "يحدد رصيد الإجازات المتاح للموظف عن تلك الفترة.",
+        "en": "Sets the total leave days entitlement for the period."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "ticketEntitlementCount",
+      "label": {
+        "ar": "عدد تذاكر الاستحقاق",
+        "en": "Ticket Entitlement Count"
+      },
+      "meaning": {
+        "ar": "عدد التذاكر الممنوحة لفترة العقد.",
+        "en": "Number of tickets given for the period."
+      },
+      "required": "yes",
+      "example": "1",
+      "effect": {
+        "ar": "يحدد عدد تذاكر السفر المستحقة للموظف.",
+        "en": "Sets the ticket entitlement count."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "ereEntitlementCount",
+      "label": {
+        "ar": "عدد استحقاق بدل تذاكر أو إجازة أخرى (ERE)",
+        "en": "ERE Entitlement Count"
+      },
+      "meaning": {
+        "ar": "عدد وحدات ERE الممنوحة لفترة العقد.",
+        "en": "Number of ERE given for the period."
+      },
+      "required": "yes",
+      "example": "1",
+      "effect": {
+        "ar": "يحدد رصيد ERE المستحق للموظف.",
+        "en": "Sets the ERE entitlement count."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "paymentMethod",
+      "label": {
+        "ar": "طريقة الدفع",
+        "en": "Payment Method"
+      },
+      "meaning": {
+        "ar": "طريقة الدفع المحددة لطلب الإجازة.",
+        "en": "Payment method selected for the leave request."
+      },
+      "required": "yes",
+      "example": "Payroll",
+      "effect": {
+        "ar": "يحدد كيفية معالجة المدفوعات المرتبطة بالإجازة.",
+        "en": "Determines how payments are processed for the leave."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "chargeTo",
+      "label": {
+        "ar": "تحميل على",
+        "en": "Charge To"
+      },
+      "meaning": {
+        "ar": "الجهة أو الكيان الذي يتم تحميل التكلفة عليه.",
+        "en": "Entity or account to charge the cost to."
+      },
+      "required": "yes",
+      "example": "FNRCO",
+      "effect": {
+        "ar": "يحدد الجهة المسؤولة مالياً عن الطلب.",
+        "en": "Specifies the financial charge destination."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "leaveStartDate",
+      "label": {
+        "ar": "تاريخ بدء الإجازة",
+        "en": "Leave Start Date"
+      },
+      "meaning": {
+        "ar": "تاريخ بداية فترة الإجازة المطلوبة.",
+        "en": "Start date of the leave period."
+      },
+      "required": "yes",
+      "example": "2026-09-06",
+      "effect": {
+        "ar": "يحدد بداية غياب الموظف ضمن الطلب.",
+        "en": "Sets the beginning of the leave period."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "leaveEndDate",
+      "label": {
+        "ar": "تاريخ نهاية الإجازة",
+        "en": "Leave End Date"
+      },
+      "meaning": {
+        "ar": "تاريخ نهاية فترة الإجازة المطلوبة.",
+        "en": "End date of the leave period."
+      },
+      "required": "yes",
+      "example": "2026-09-06",
+      "effect": {
+        "ar": "يحدد نهاية فترة الإجازة المطلوبة.",
+        "en": "Sets the end of the leave period."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "totalLeaveDays",
+      "label": {
+        "ar": "إجمالي أيام الإجازة",
+        "en": "Total Leave Days"
+      },
+      "meaning": {
+        "ar": "إجمالي الأيام المحسوبة أو المدخلة لفترة الإجازة.",
+        "en": "Total number of leave days for the period."
+      },
+      "required": "yes",
+      "example": "1.00000",
+      "effect": {
+        "ar": "يخصم من رصيد إجازات الموظف.",
+        "en": "Deducts from the employee leave balance."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "remark",
+      "label": {
+        "ar": "ملاحظة",
+        "en": "Remark"
+      },
+      "meaning": {
+        "ar": "ملاحظة قصيرة أو سبب للإجازة.",
+        "en": "A short remark or reason for the leave."
+      },
+      "required": "unknown",
+      "example": "Vacation",
+      "effect": {
+        "ar": "يوفر تفاصيل إضافية للطلب.",
+        "en": "Provides additional details on the request."
+      },
+      "source": "1-Leave_Application_User_Guide_1_.pdf",
+      "needsConfirmation": false
+    }
+  ]
+}

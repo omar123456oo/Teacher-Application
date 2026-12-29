@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/uploads/
+data/drafts/
+data/generated/
+data/trash/
+data/progress.json

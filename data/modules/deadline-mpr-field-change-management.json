@@ -1,0 +1,309 @@
+{
+  "id": "deadline-mpr-field-change-management",
+  "name": {
+    "ar": "إدارة تغيير حقول طلب التوظيف والمهند النهائية",
+    "en": "Deadline & MPR Field Change Management"
+  },
+  "purpose": {
+    "ar": "يتيح للمستخدمين المصرح لهم طلب تغييرات على مواعيد التوظيف والمعلومات المسجلة في طلب توظيف القوى العاملة.",
+    "en": "Lets authorized users request changes to the recruitment deadlines and to the information recorded in an MPR."
+  },
+  "roles": [
+    {
+      "name": {
+        "ar": "المسؤول عن التوظيف",
+        "en": "Recruiter"
+      },
+      "can": {
+        "ar": "طلب موعد جديد للمسؤول عن التوظيف.",
+        "en": "Requests a new Assigned Recruiter Deadline."
+      }
+    },
+    {
+      "name": {
+        "ar": "مدير التوظيف",
+        "en": "Recruitment Manager"
+      },
+      "can": {
+        "ar": "مراجعة طلبات المسؤول عن التوظيف، وطلب تمديد موعد المنصب، وتمديد الموعد المعين.",
+        "en": "Reviews recruiter requests, requests position deadline extensions, and extends assigned deadlines."
+      }
+    },
+    {
+      "name": {
+        "ar": "قسم التطوير التجاري",
+        "en": "BD Department"
+      },
+      "can": {
+        "ar": "مراجعة وقبول أو رفض طلبات مواعيد المنصب ومواعيد اتفاقية مستوى الخدمة وتفاصيل طلبات التوظيف.",
+        "en": "Reviews and accepts or rejects Position Deadline, SLA Deadline, and MPR information change requests."
+      }
+    },
+    {
+      "name": {
+        "ar": "مدير التطوير التجاري",
+        "en": "BD Manager"
+      },
+      "can": {
+        "ar": "مراجعة وقبول أو رفض طلبات معلومات طلب التوظيف وتفاصيل المركز.",
+        "en": "Review and accept or reject MPR information and position details requests."
+      }
+    }
+  ],
+  "workflow": [
+    {
+      "ar": "يختار المستخدم الحقل ويدخل القيمة الجديدة ويقدم الطلب.",
+      "en": "The user selects the field, enters the new value, and submits the request."
+    },
+    {
+      "ar": "يتم توجيه الطلب إلى القسم المسؤول.",
+      "en": "The system routes the request to the responsible department."
+    },
+    {
+      "ar": "يقوم المراجع بمراجعة الطلب وقبوله أو رفضه.",
+      "en": "The reviewer opens the request and accepts or rejects it."
+    },
+    {
+      "ar": "يتم تطبيق التغيير فقط بعد قبوله.",
+      "en": "The change is applied only after it is accepted."
+    }
+  ],
+  "rules": [
+    {
+      "text": {
+        "ar": "لا يمكن أن يكون موعد المسؤول عن التوظيف المعين متأخراً عن موعد المنصب.",
+        "en": "The Assigned Recruiter Deadline cannot be later than the Position Deadline."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 6"
+    },
+    {
+      "text": {
+        "ar": "لا يمكن أن يكون موعد اتفاقية مستوى الخدمة مبكراً عن موعد المنصب.",
+        "en": "The MPR SLA Deadline cannot be earlier than the Position Deadline."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 6"
+    },
+    {
+      "text": {
+        "ar": "إذا انتهت صلاحية موعد المنصب وموعد اتفاقية مستوى الخدمة، يجب تمديدهما من خلال طلب.",
+        "en": "If the Position Deadline and the SLA Deadline have expired, both must be extended through a request."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 15"
+    },
+    {
+      "text": {
+        "ar": "لا يمكن تقديم طلبات مكررة لحقول مدرجة بالفعل في طلب مفتوح.",
+        "en": "Do not submit duplicate requests for fields that are already in an open request."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf"
+    }
+  ],
+  "features": [
+    {
+      "name": {
+        "ar": "طلب تغيير حقل المنصب",
+        "en": "Request Position Field Change"
+      },
+      "howTo": {
+        "ar": "افتح طلب القوى العاملة، اختر تبويب منصب الطلب، ثم انقر على زر طلب تغيير الحقل.",
+        "en": "Open the MPR, select the MPR Position tab, and click Request Field Change."
+      },
+      "steps": [
+        {
+          "ar": "افتح طلب القوى العاملة وحدد تبويب منصب الطلب.",
+          "en": "Open the MPR and select the MPR Position tab."
+        },
+        {
+          "ar": "انقر على زر طلب تغيير الحقل في بطاقة المنصب.",
+          "en": "On the position card, click Request Field Change."
+        },
+        {
+          "ar": "اختر الحقل المراد تغييره.",
+          "en": "In Field, select the field to change."
+        },
+        {
+          "ar": "أدخل القيمة الجديدة أو حدد التاريخ.",
+          "en": "In New Value, enter the proposed value."
+        },
+        {
+          "ar": "أدخل السبب وانقر على إرسال الطلب.",
+          "en": "In Reason, write why the change is needed and click Submit Request."
+        }
+      ],
+      "figure": "f2",
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 7"
+    },
+    {
+      "name": {
+        "ar": "تبويب طلبات تغيير الحقول",
+        "en": "Field Change Requests tab"
+      },
+      "howTo": {
+        "ar": "افتح تبويب طلبات تغيير الحقول لعرض الطلبات المقدمة واتخاذ القرار.",
+        "en": "Open the Field Change Requests tab to view submitted requests and take action."
+      },
+      "steps": [
+        {
+          "ar": "افتح تبويب طلبات تغيير الحقول.",
+          "en": "Open the Field Change Requests tab."
+        },
+        {
+          "ar": "اختر الطلب وتحقق من التفاصيل.",
+          "en": "Select the request and check the details."
+        },
+        {
+          "ar": "انقر فوق قبول أو رفض.",
+          "en": "Click Accept or Reject."
+        }
+      ],
+      "figure": "f6",
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf"
+    }
+  ],
+  "fields": [
+    {
+      "name": "Field",
+      "label": {
+        "ar": "الحقل",
+        "en": "Field"
+      },
+      "type": "list",
+      "meaning": {
+        "ar": "الحقل المراد تغييره من المواعيد أو الحقول الأخرى.",
+        "en": "The field to change, grouped into Deadlines and Other Fields."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب اختيار حقل صالح.",
+        "en": "Must select a valid field from the list."
+      },
+      "example": "Position Deadline",
+      "effect": {
+        "ar": "يحدد نوع التغيير والقسم المسؤول عن المراجعة.",
+        "en": "Determines the request route and responsible department."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 7",
+      "needsConfirmation": false
+    },
+    {
+      "name": "CurrentValue",
+      "label": {
+        "ar": "القيمة الحالية",
+        "en": "Current Value"
+      },
+      "type": "read-only",
+      "meaning": {
+        "ar": "القيمة الحالية المسجلة للحقل.",
+        "en": "The current value of the selected field."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "للعرض فقط.",
+        "en": "Read-only."
+      },
+      "example": "15 Nov 2026",
+      "effect": {
+        "ar": "يعرض القيمة الحالية للمستخدم قبل تقديم الطلب.",
+        "en": "Displays the existing value."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 7",
+      "needsConfirmation": false
+    },
+    {
+      "name": "NewValue",
+      "label": {
+        "ar": "القيمة الجديدة",
+        "en": "New Value"
+      },
+      "type": "date",
+      "meaning": {
+        "ar": "القيمة أو التاريخ الجديد المطلوب.",
+        "en": "The proposed new value or date."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب إدخال قيمة جديدة صحيحة تتوافق مع القواعد.",
+        "en": "Must be valid and respect deadline rules."
+      },
+      "example": "11/30/2026",
+      "effect": {
+        "ar": "يقترح التحديث الجديد الذي سيتم تطبيقه عند القبول.",
+        "en": "Proposes the new data for approval."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 7",
+      "needsConfirmation": false
+    },
+    {
+      "name": "Reason",
+      "label": {
+        "ar": "السبب",
+        "en": "Reason"
+      },
+      "type": "text",
+      "meaning": {
+        "ar": "سبب طلب التغيير.",
+        "en": "The reason why the change is needed."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "حقل إلزامي لا يمكن إرسال الطلب دونه.",
+        "en": "Mandatory field; request cannot be submitted without it."
+      },
+      "example": "change the assgiend requreter deadline",
+      "effect": {
+        "ar": "يوضح للمراجع سبب التغيير.",
+        "en": "Explains the business need to the reviewer."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 8",
+      "needsConfirmation": false
+    },
+    {
+      "name": "Note",
+      "label": {
+        "ar": "ملاحظة",
+        "en": "Note"
+      },
+      "type": "text",
+      "meaning": {
+        "ar": "ملاحظة اختيارية عند قبول أو رفض الطلب.",
+        "en": "Optional note added when accepting or rejecting a request."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "اختياري.",
+        "en": "Optional."
+      },
+      "example": "test note",
+      "effect": {
+        "ar": "يسجل ملاحظات المراجع في سجل الطلب.",
+        "en": "Records reviewer comments in the history log."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf, page 12",
+      "needsConfirmation": false
+    },
+    {
+      "name": "AddAnotherField",
+      "label": {
+        "ar": "إضافة حقل آخر",
+        "en": "Add another field"
+      },
+      "type": "button",
+      "meaning": {
+        "ar": "إضافة حقل جديد إلى نفس الطلب لتغيير عدة حقول دفعة واحدة.",
+        "en": "Add another field to the same request to change multiple fields at once."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "الحقول المحددة مسبقاً تصبح باهتة ولا يمكن اختيارها مرة أخرى.",
+        "en": "Already selected fields are greyed out in the list."
+      },
+      "example": "+ Add another field",
+      "effect": {
+        "ar": "يسمح بإدخال تغييرات متعددة في طلب واحد.",
+        "en": "Allows submitting multiple changes in one request."
+      },
+      "source": "1-Sourcing_Deadline_MPR_Field_Change_User_Guide_v2.pdf",
+      "needsConfirmation": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المساعد التعليمي</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="top">
+    <h1><mark data-t="appName"></mark></h1>
+    <button id="status" popovertarget="agents"></button>
+    <div id="agents" popover><h2 data-t="agents"></h2><p class="soft" data-t="agentsText"></p><ol id="agent-list"></ol></div>
+    <button id="motion" class="quiet icon-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M8 5v14M16 5v14"/><path class="off" d="M8 5l11 7-11 7z"/></svg>
+    </button>
+    <button id="lang" class="quiet" data-t="otherLang"></button>
+    <button id="theme" class="quiet icon-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" r="7" fill="#000"/></mask>
+        <circle class="disc" cx="12" cy="12" r="5" mask="url(#moon)"/>
+        <g class="rays"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
+  </header>
+  <div class="layout">
+    <aside>
+      <h2 data-t="modules"></h2>
+      <ul id="modules" class="picker"></ul>
+      <div id="drafts-box" hidden>
+        <h2 data-t="drafts"></h2>
+        <ul id="drafts" class="picker"></ul>
+      </div>
+      <form id="analyze">
+        <h2 data-t="newModule"></h2>
+        <label><span data-t="moduleName"></span>
+          <input name="name" maxlength="120" dir="auto" list="known-names" data-t-placeholder="nameAuto" autocomplete="off">
+          <small data-t="nameHint"></small>
+        </label>
+        <datalist id="known-names"></datalist>
+        <label class="drop"><strong id="file-names" data-t="dropFiles"></strong><small data-t="fileTypes"></small>
+          <input name="files" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.md,.json">
+        </label>
+        <label><span data-t="links"></span>
+          <textarea name="links" rows="2" dir="ltr" placeholder="https://" spellcheck="false"></textarea>
+          <small data-t="linksHint"></small>
+        </label>
+        <button class="primary" data-t="analyze"></button>
+      </form>
+    </aside>
+    <main>
+      <section id="welcome"><h2 data-t="welcome"></h2><p data-t="welcomeText"></p></section>
+      <section id="review" hidden>
+        <h2 id="review-title"></h2>
+        <p id="review-text"></p>
+        <div id="preview"></div>
+        <details id="edit" class="fold"><summary data-t="editDraft"></summary><div id="editor"></div></details>
+        <div class="actions bar">
+          <button id="save" class="primary"></button>
+          <button id="cancel" class="quiet" data-t="cancel"></button>
+          <button id="discard" class="quiet danger" data-t="deleteDraft"></button>
+        </div>
+      </section>
+      <section id="module" hidden>
+        <div class="heading"><h2 id="title"></h2><p id="purpose"></p>
+          <div class="actions no-print"><button id="edit-module" class="quiet small" data-t="edit"></button><button id="delete-module" class="quiet small danger" data-t="delete"></button></div></div>
+        <div class="sheet">
+          <nav id="tabs" role="tablist"><span class="marker"></span></nav>
+          <div id="panel" role="tabpanel" tabindex="-1"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="busy" role="status" hidden><span class="pen"></span><span><span id="busy-text"></span><small id="busy-agent"></small></span><span id="busy-time"></span></div>
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>
