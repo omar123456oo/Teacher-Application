@@ -89,29 +89,86 @@ aside small { color: var(--ink) !important; opacity: .8; }
 /* The welcome text and the module title stand in the open sky. */
 #welcome { min-height: 55vh; display: grid; align-content: center; padding-inline: clamp(.5rem, 3vw, 2.5rem); }
 #welcome h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); margin-bottom: .75rem; }
-/* Slides follow one another in reading direction: one leaves as the next arrives. */
-#intro { margin-top: 1.25rem; max-width: 66rem; }
-.slides { display: grid; overflow: clip; border-radius: 14px; background: var(--sheet); box-shadow: 0 18px 50px rgb(20 32 74 / .12); }
-.slide { --from: calc(var(--way) * -1); --way: -5rem; grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: center; padding: clamp(1rem, 2.5vw, 2rem); opacity: 0; visibility: hidden; transition: opacity .45s, visibility .7s; }
-[dir="rtl"] .slide { --way: 5rem; }
-.slide > * { translate: var(--from) 0; transition: translate .7s var(--out); }
-.slide > img { transition-delay: .08s; }
-.slide.shown { opacity: 1; visibility: visible; transition-delay: .15s, 0s; }
-.slide.shown > * { translate: 0 0; }
-.slide.gone > * { translate: var(--way) 0; }
-.slide h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); margin-bottom: .5rem; }
-.slide p { margin: 0; }
-.slide img { display: block; width: 100%; height: auto; aspect-ratio: 732 / 457; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
-.slide-bar { display: flex; align-items: center; gap: .25rem; margin-top: .75rem; }
-#intro-pause { margin-inline-end: .5rem; }
-#intro-pause svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-#intro-pause .off, .paused #intro-pause .on { display: none; } .paused #intro-pause .off { display: inline; }
+/* The robot presents the app: the old picture swings away, and the next one flies out of its hand. */
+#intro { --dir: 1; margin-top: 1rem; max-width: 68rem; }
+[dir="rtl"] #intro { --dir: -1; }
+.show { display: grid; grid-template: "bubble screen" auto "robot screen" auto / minmax(0, 1fr) minmax(0, 1.65fr); column-gap: clamp(1rem, 2.5vw, 2.25rem); align-items: end; }
+.bubbles { grid-area: bubble; display: grid; align-items: end; }
+.bubble { grid-area: 1 / 1; position: relative; visibility: hidden; padding: 1rem 1.25rem; border-radius: 14px; background: var(--sheet); box-shadow: 0 12px 34px rgb(20 32 74 / .16); transform-origin: 40% 115%; }
+[dir="rtl"] .bubble { transform-origin: 60% 115%; }
+.bubble::after { content: ""; position: absolute; inset-block-start: calc(100% - 1px); inset-inline-start: 38%; width: 1.5rem; height: 1rem; background: inherit; clip-path: polygon(0 0, 100% 0, 35% 100%); }
+[dir="rtl"] .bubble::after { clip-path: polygon(0 0, 100% 0, 65% 100%); }
+.bubble h3 { width: fit-content; background: linear-gradient(var(--pen), var(--pen)) no-repeat 0 92% / 100% 32%; }
+[dir="rtl"] .bubble h3 { background-position-x: 100%; }
+.bubble p { margin: .35rem 0 0; }
+.bubble.shown { visibility: visible; animation: speak .55s cubic-bezier(.3, 1.5, .5, 1) .2s backwards; }
+.bubble.shown h3 { animation: underline .6s var(--out) .45s backwards; }
+.bubble.shown span { animation: word .3s calc(.6s + var(--n) * var(--pace)) backwards; }
+.bubble.gone { visibility: visible; animation: hushed .2s ease-in forwards; }
+
+.screens { grid-area: screen; align-self: center; display: grid; perspective: 1100px; }
+.screen { grid-area: 1 / 1; visibility: hidden; overflow: hidden; padding: .5rem; border-radius: 16px; background: var(--sheet); box-shadow: 0 24px 60px rgb(20 32 74 / .28); }
+.screen img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.screen.shown { visibility: visible; z-index: 1; animation: arrive .95s cubic-bezier(.2, .9, .25, 1) .25s backwards; }
+.screen.gone { visibility: visible; animation: depart .6s cubic-bezier(.5, 0, .8, .4) forwards; }
+
+.robot { grid-area: robot; justify-self: center; width: clamp(9rem, 15vw, 12.5rem); height: auto; margin-top: .9rem; overflow: visible; --shell: #ffffff; --edge: #c3cfe9; --joint: #2747c7; }
+[data-theme="dark"] .robot { --shell: #e4eaff; --edge: #9db2ff; --joint: #6f8bf5; }
+[dir="rtl"] .robot { transform: scaleX(-1); }
+.robot .shell { fill: var(--shell); stroke: var(--edge); stroke-width: 2; }
+.robot .face { fill: #101a44; } .robot .look { fill: #ffd23f; } .robot .joint { fill: var(--joint); }
+.robot .light, .robot .bulb { fill: #ffd23f; }
+.robot .stalk, .robot .arm path { fill: none; stroke: var(--joint); stroke-linecap: round; stroke-width: 6; }
+.robot .arm path { stroke-width: 15; } .robot .arm circle { fill: var(--shell); stroke: var(--edge); stroke-width: 2; }
+.robot .shadow { fill: rgb(8 14 40 / .28); transform-origin: 100px 224px; animation: shade 3.6s ease-in-out infinite; }
+.robot .float { animation: hover 3.6s ease-in-out infinite; }
+.robot .eyes { transform-origin: 100px 63px; animation: blink 4.3s infinite; }
+.robot .mouth rect { transform-box: fill-box; transform-origin: center; transform: scaleY(.28); }
+.robot .head { transform-origin: 100px 112px; }
+.robot .front { transform-origin: 138px 142px; } .robot .back { transform-origin: 62px 142px; }
+.talking .mouth rect { animation: talk .42s ease-in-out infinite alternate; }
+.talking .mouth rect:nth-child(2) { animation-duration: .31s; } .talking .mouth rect:nth-child(3) { animation-duration: .37s; animation-delay: -.2s; }
+.talking .mouth rect:nth-child(4) { animation-duration: .27s; animation-delay: -.1s; } .talking .mouth rect:nth-child(5) { animation-duration: .46s; animation-delay: -.3s; }
+.talking .bulb { animation: glow .5s ease-in-out infinite alternate; }
+.playing .head { animation: nod var(--time) ease-in-out both; }
+.playing .look { animation: glance var(--time) ease-in-out both; }
+.playing .front { animation: point var(--time) ease-in-out both; }
+.playing.hello .back { animation: wave 2.4s ease-in-out .3s; }
+
+.slide-bar { display: flex; align-items: center; gap: .25rem; margin-top: 1rem; }
+.slide-bar .icon-button { margin-inline-end: .4rem; }
+.slide-bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#intro-pause .off, .paused #intro-pause .on, #intro-voice .on, .voiced #intro-voice .off { display: none; }
+.paused #intro-pause .off, .voiced #intro-voice .on { display: inline; }
 .dot { padding: .75rem .25rem; }
 .dot span { display: block; position: relative; overflow: hidden; width: .8rem; height: .6rem; border-radius: 2px; background: color-mix(in srgb, var(--ink) 35%, transparent); transition: width .5s var(--out); }
 .dot[aria-current] span { width: 3rem; }
-.dot[aria-current] span::after { content: ""; position: absolute; inset: 0; background: var(--pen); transform-origin: left; animation: fill 6s linear both; }
+.dot[aria-current] span::after { content: ""; position: absolute; inset: 0; background: var(--pen); transform-origin: left; }
 [dir="rtl"] .dot span::after { transform-origin: right; }
-#intro:is(.paused, :hover, :has(:focus-visible)) .dot span::after { animation-play-state: paused; }
+.playing .dot[aria-current] span::after { animation: fill var(--time) linear both; }
+/* A slide always finishes arriving; only the timer and the robot stop. */
+#intro:is(.paused, :not(.voiced):hover, :not(.voiced):has(:focus-visible)) .dot span::after, #intro.paused .robot * { animation-play-state: paused; }
+
+@keyframes speak { from { opacity: 0; scale: .5; rotate: calc(var(--dir) * -6deg); } }
+@keyframes hushed { to { opacity: 0; scale: .8; } }
+@keyframes underline { from { background-size: 0 32%; } }
+@keyframes word { from { opacity: 0; } }
+@keyframes arrive {
+  from { opacity: 0; transform: translate(calc(var(--dir) * -62%), 38%) scale(.08) rotate(calc(var(--dir) * -28deg)); }
+  35% { opacity: 1; }
+  68% { transform: translate(calc(var(--dir) * 1.5%), -2%) scale(1.03) rotate(calc(var(--dir) * 1.5deg)) rotateY(calc(var(--dir) * -7deg)); }
+  to { transform: none; }
+}
+@keyframes depart { to { opacity: 0; transform: translate(calc(var(--dir) * 45%), -6%) scale(.72) rotateY(calc(var(--dir) * 55deg)); } }
+@keyframes hover { 50% { transform: translateY(-9px); } }
+@keyframes shade { 50% { transform: scaleX(.8); opacity: .65; } }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 96.5% { transform: scaleY(.08); } }
+@keyframes talk { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@keyframes glow { from { fill: #ffd23f; } to { fill: #fff3c4; } }
+@keyframes nod { 0%, 100% { transform: none; } 6%, 20% { transform: rotate(5deg); } 32% { transform: rotate(-3deg); } 50% { transform: rotate(2deg); } 66% { transform: rotate(-2deg); } 82% { transform: rotate(4deg); } }
+@keyframes glance { 0%, 28%, 68%, 92%, 100% { transform: none; } 6%, 21% { transform: translateX(11px); } 75%, 86% { transform: translateX(9px); } }
+@keyframes point { 0%, 100% { transform: rotate(68deg); } 5% { transform: rotate(-24deg); } 11%, 38% { transform: rotate(0); } 47%, 66% { transform: rotate(34deg); } 75%, 90% { transform: rotate(-6deg); } }
+@keyframes wave { 0%, 100% { transform: none; } 18%, 50%, 82% { transform: rotate(118deg); } 34%, 66% { transform: rotate(86deg); } }
 
 .heading { margin-bottom: 1.5rem; }
 .heading p { color: var(--soft); margin-top: .5rem; }
@@ -239,11 +296,13 @@ table { width: 100%; min-width: 36rem; border-collapse: collapse; } th, td { tex
 
 @media (max-width: 820px) {
   #module > .heading p { max-width: none; } #module > .heading h2 { padding-inline-end: 3.5rem; }
-  .slide { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .show { grid-template: "robot bubble" auto "screen screen" auto / 6.5rem minmax(0, 1fr); gap: 1.25rem 1rem; }
+  .robot { width: 100%; margin: 0; } .bubble, [dir="rtl"] .bubble { transform-origin: 50% 90%; }
+  .bubble::after, [dir="rtl"] .bubble::after { inset: auto auto 3rem; inset-inline-start: -.9rem; width: 1rem; height: 1.4rem; clip-path: polygon(100% 0, 100% 100%, 0 65%); } [dir="rtl"] .bubble::after { clip-path: polygon(0 0, 0 100%, 100% 65%); }
   .layout { grid-template-columns: minmax(0, 1fr); } main { order: -1; } .top { flex-wrap: wrap; } #status { order: 5; flex-basis: 100%; text-align: start; padding: 0; } .top h1 { margin-inline-end: auto; }
   .fact, .roles div, .edit-row { grid-template-columns: 1fr; gap: 0; } .pair { grid-template-columns: 1fr; } .fold[open]::details-content { padding-inline: .5rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::details-content { animation-duration: .01ms !important; transition-duration: .01ms !important; } #motion, #intro-pause { display: none; } #intro .dot span::after { animation: none; } :root { scroll-behavior: auto; } .pen { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::details-content { animation-duration: .01ms !important; transition-duration: .01ms !important; } #motion, #intro-pause { display: none; } #intro *, #intro *::after { animation: none !important; } :root { scroll-behavior: auto; } .pen { background-size: 100% 100%; } }
 @media print {
   :root, [data-theme] { --sky-top: #fff; --sky-low: #fff; --page: #fff; --sheet: #fff; --ink: #14204a; --soft: #56628a; --line: #cbd5ea; --main: #2747c7; --pen: #ffd23f; --pen-wash: #fff3c4; color-scheme: light; }
   #sky, #sky-top { display: none; } .sheet { padding: 0; box-shadow: none; }
