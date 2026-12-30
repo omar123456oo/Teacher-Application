@@ -26,7 +26,26 @@ class HttpError extends Error {
   }
 }
 
-function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
+// Proxies such as nginx close a request that is silent for a minute, and reading a document takes longer.
+// Until the answer is ready this sends a space now and then: JSON ignores spaces before the value.
+// The status is then already sent as 200, so the page also looks for `error` in the answer.
+const keepAlive = (every) => (req, res, next) => {
+  const timer = setInterval(() => {
+    if (!res.headersSent) {
+      res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
+    }
+    res.write(' ');
+  }, every);
+  res.on('close', () => clearInterval(timer));
+  const { json } = res;
+  res.json = (body) => {
+    clearInterval(timer);
+    return res.headersSent ? res.end(JSON.stringify(body)) : json.call(res, body);
+  };
+  next();
+};
+
+function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs = 15_000 }) {
   const dirs = {
     modules: path.join(dataDir, 'modules'),
     drafts: path.join(dataDir, 'drafts'),
@@ -139,6 +158,8 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
     limits: { fileSize: MAX_BYTES, files: 8 },
   });
 
+  const slow = keepAlive(heartbeatMs);
+
   const requireAi = (req, res, next) => (ai ? next() : next(new HttpError(503,
     'ضع GEMINI_API_KEY في ملف .env ثم أعد التشغيل / Set GEMINI_API_KEY in .env')));
 
@@ -160,14 +181,14 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
   }
 
   // The name is optional: without it, Gemini takes the name from the files.
-  app.post('/api/analyze', requireAi, upload.array('files'), async (req, res) => {
+  app.post('/api/analyze', requireAi, upload.array('files'), slow, async (req, res) => {
     const name = String(req.body?.name || '').trim().slice(0, 120);
     const links = String(req.body?.links || '').split(/\s+/).filter(Boolean);
     if (links.length > MAX_LINKS) throw new HttpError(400, `${MAX_LINKS} روابط كحد أقصى / At most ${MAX_LINKS} links`);
     res.json(await analyze(req.files, { name, links, id: name && await findByName(name) }));
   });
 
-  app.post('/api/modules/:id/analyze', requireAi, upload.array('files'), async (req, res) => {
+  app.post('/api/modules/:id/analyze', requireAi, upload.array('files'), slow, async (req, res) => {
     res.json(await analyze(req.files, { id: req.params.id }));
   });
 
@@ -274,7 +295,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
 
   const language = (value) => (value === 'en' ? 'en' : 'ar');
 
-  app.post('/api/modules/:id/chat', requireAi, async (req, res) => {
+  app.post('/api/modules/:id/chat', requireAi, slow, async (req, res) => {
     const question = text(req.body?.question, 'question');
     const mod = await loadModule(req.params.id);
     const reply = await ai.chat(mod, await loadMaterials(mod.id), question, toolboxFor(mod.id), language(req.body.lang));
@@ -282,7 +303,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
     res.json(reply);
   });
 
-  app.post('/api/modules/:id/evaluate', requireAi, async (req, res) => {
+  app.post('/api/modules/:id/evaluate', requireAi, slow, async (req, res) => {
     const target = text(req.body?.target, 'target');
     const description = text(req.body?.description, 'description');
     const mod = await loadModule(req.params.id);
@@ -312,7 +333,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
     res.json(await studio.guide(await loadModule(req.params.id)));
   });
 
-  app.post('/api/modules/:id/guide', requireAi, async (req, res) => {
+  app.post('/api/modules/:id/guide', requireAi, slow, async (req, res) => {
     res.json(await studio.makeGuide(await loadModule(req.params.id)));
   });
 
@@ -320,7 +341,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
     res.json(await studio.videos(await loadModule(req.params.id)));
   });
 
-  app.post('/api/modules/:id/videos', requireAi, async (req, res) => {
+  app.post('/api/modules/:id/videos', requireAi, slow, async (req, res) => {
     const part = text(req.body?.part, 'part');
     const mod = await loadModule(req.params.id);
     if (!findPart(mod, part)) throw new HttpError(400, 'هذا الجزء غير موجود / Unknown part');

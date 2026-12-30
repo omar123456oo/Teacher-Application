@@ -299,3 +299,36 @@ test('accepts uploads up to 50MB in total and refuses more', async () => {
   assert.strictEqual((await upload(mb(49), 'big.txt')).status, 200);
   assert.strictEqual((await upload(mb(51), 'huge.txt')).status, 413);
 });
+
+test('a slow answer sends something regularly, so a proxy does not give up', async () => {
+  let fail = false;
+  const slow = { analyze: async () => {
+    await new Promise((resolve) => { setTimeout(resolve, 400); });
+    if (fail) throw Object.assign(new Error('busy / busy'), { status: 429, expose: true });
+    return MOD;
+  } };
+  const other = createApp({ ai: slow, store: fileStore(dir), dataDir: dir, heartbeatMs: 50 }).listen(0, '127.0.0.1');
+  await new Promise((resolve) => { other.once('listening', resolve); });
+  // Closes the connection like nginx: when nothing arrives for a while, not when the whole answer is slow.
+  const ask = () => new Promise((resolve, reject) => {
+    const form = 'links=&name=';
+    const boundary = 'x';
+    const body = `--${boundary}\r\nContent-Disposition: form-data; name="files"; filename="a.txt"\r\n\r\n${form}\r\n--${boundary}--\r\n`;
+    const req = http.request({ port: other.address().port, host: '127.0.0.1', path: '/api/analyze', method: 'POST', timeout: 200,
+      headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}`, 'Content-Length': Buffer.byteLength(body) } }, (res) => {
+      let text = '';
+      res.on('data', (d) => { text += d; });
+      res.on('end', () => resolve(JSON.parse(text)));
+    });
+    req.on('timeout', () => req.destroy(new Error('504')));
+    req.on('error', reject);
+    req.end(body);
+  });
+  try {
+    assert.strictEqual((await ask()).name.en, 'Sales Orders');
+    fail = true;
+    assert.strictEqual((await ask()).error, 'busy / busy');
+  } finally {
+    other.close();
+  }
+});

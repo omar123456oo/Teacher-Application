@@ -38,12 +38,13 @@ const step = (value) => ({ ar: plain(value.ar), en: plain(value.en) });
 async function api(url, options) {
   const res = await fetch(url, options);
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(message(body?.error || `HTTP ${res.status}`));
+  // A slow answer starts as 200 before it is known to have failed.
+  if (!res.ok || body?.error) throw new Error(message(body?.error || `HTTP ${res.status}`));
   return body;
 }
 const post = (url, data = {}) =>
   api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-const urlOf = (path = '', id = state.mod.id) => `/api/modules/${id}${path}`;
+const urlOf = (path = '', id = state.mod.id) => `api/modules/${id}${path}`;
 
 let toastTimer;
 function toast(text, kind = 'error', action = null) {
@@ -57,7 +58,7 @@ function toast(text, kind = 'error', action = null) {
 let agentsAt = 0;
 async function loadAgents() {
   agentsAt = Date.now();
-  const list = await api('/api/agents').catch(() => []);
+  const list = await api('api/agents').catch(() => []);
   const active = list.find((a) => a.state === 'working');
   $('#busy-agent').textContent = active ? `Agent ${active.number}: ${active.model}` : '';
   const why = (a) => t(a.reason === 'missing' ? 'missing404' : a.reason);
@@ -124,7 +125,7 @@ function renderSide() {
 }
 
 async function loadLists() {
-  [state.modules, state.drafts] = await Promise.all([api('/api/modules'), api('/api/drafts')]);
+  [state.modules, state.drafts] = await Promise.all([api('api/modules'), api('api/drafts')]);
   renderSide();
 }
 
@@ -675,7 +676,7 @@ $('#analyze').onsubmit = (event) => {
   for (const file of form.elements.files.files) data.append('files', file);
   data.append('name', form.elements.name.value);
   run(form.querySelector('button'), 'analyzing', async () => {
-    const draft = await api('/api/analyze', { method: 'POST', body: data });
+    const draft = await api('api/analyze', { method: 'POST', body: data });
     form.reset();
     showFiles();
     await loadLists();
@@ -734,4 +735,4 @@ new ResizeObserver(moveMarker).observe($('#tabs'));
 document.fonts.addEventListener('loadingdone', moveMarker);
 
 renderAll();
-Promise.all([api('/api/status').then(({ ai }) => { state.ai = ai; }), loadLists()]).then(renderSide).catch((e) => toast(e.message));
+Promise.all([api('api/status').then(({ ai }) => { state.ai = ai; }), loadLists()]).then(renderSide).catch((e) => toast(e.message));
