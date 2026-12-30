@@ -48,6 +48,13 @@
           <textarea name="links" rows="2" dir="ltr" placeholder="https://" spellcheck="false"></textarea>
           <small data-t="linksHint"></small>
         </label>
+        <label class="check"><input name="whole" type="checkbox" value="yes"><span data-t="whole"></span></label>
+        <div id="system-login">
+          <p class="hint" data-t="wholeHint"></p>
+          <label><span data-t="username"></span><input name="username" dir="ltr" maxlength="200" autocomplete="off" spellcheck="false"></label>
+          <label><span data-t="password"></span><input name="password" type="password" dir="ltr" maxlength="200" autocomplete="new-password"></label>
+          <p class="hint" data-t="loginHint"></p>
+        </div>
         <button class="primary" data-t="analyze"></button>
       </form>
     </aside>

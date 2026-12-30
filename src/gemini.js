@@ -113,7 +113,7 @@ function createGemini(env, client = new GoogleGenAI({
           : 'Take the module name from the materials: the title of the document or screen, short and without words like "user guide".',
       }, { text: task }];
       const { value: mod, agent } = await ask(() => parts(`Extract one complete software module from these materials.
-Read every page, table, caption and screenshot. Text visible only inside a screenshot counts.
+Read every page, table, caption and screenshot. The materials may be the screens of a whole system: then cover every screen. Text visible only inside a screenshot counts.
 - features: one for each screen or action. Give the full numbered steps, with the exact button and menu names.
 - fields: one for each input, filter, column and read-only value of every screen. type is text, number, date, list, checkbox, file or read-only.
 - rules: every condition, calculation, status change, permission and error message.

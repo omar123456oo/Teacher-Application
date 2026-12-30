@@ -1,0 +1,317 @@
+{
+  "id": "employee-termination-request",
+  "name": {
+    "ar": "طلب إنهاء خدمات الموظف",
+    "en": "Employee Termination Request"
+  },
+  "purpose": {
+    "ar": "يشرح هذا الدليل خطوة بخطوة كيفية إنشاء واعتماد وإكمال طلب إنهاء الخدمات داخل النظام.",
+    "en": "This guide explains, step by step, how a Termination Request is created, approved, and completed inside the system."
+  },
+  "roles": [
+    {
+      "name": {
+        "ar": "فريق العمليات",
+        "en": "Operations Team"
+      },
+      "can": {
+        "ar": "إنشاء طلب إنهاء الخدمات.",
+        "en": "Creates the Termination Request."
+      }
+    },
+    {
+      "name": {
+        "ar": "مدير العمليات / مساعد مدير العمليات",
+        "en": "Operations Manager / Operations Manager Assistant"
+      },
+      "can": {
+        "ar": "اعتماد أو رفض الطلب.",
+        "en": "Approves or rejects the request."
+      }
+    },
+    {
+      "name": {
+        "ar": "الموظف",
+        "en": "Employee"
+      },
+      "can": {
+        "ar": "اعتماد الإنهاء، ولكن لأنواع إنهاء محددة فقط.",
+        "en": "Approves the termination, but only for specific termination types."
+      }
+    },
+    {
+      "name": {
+        "ar": "فريق العقود",
+        "en": "Contract Team"
+      },
+      "can": {
+        "ar": "رفع عقد أو مستند الإنهاء وإتمام الطلب.",
+        "en": "Uploads the termination contract/document and finalizes the request."
+      }
+    }
+  ],
+  "workflow": [
+    {
+      "ar": "يقوم فريق العمليات بإنشاء طلب إنهاء الخدمات مع تحديد نوع الإنهاء وتاريخ اخر يوم عمل.",
+      "en": "Operations Team creates the Termination Request capturing the termination type and last working day."
+    },
+    {
+      "ar": "يتم توجيه الطلب تلقائياً للموافقة (بما في ذلك موافقة الموظف إذا لزم الأمر).",
+      "en": "System routes the request through the correct approval steps including employee approval when required."
+    },
+    {
+      "ar": "يقوم مدير العمليات أو المساعد باعتماد أو رفض الطلب.",
+      "en": "Operations Manager or Assistant approves or rejects the request."
+    },
+    {
+      "ar": "يقوم فريق العقود برفع عقد أو مستند الإنهاء وإتمام الطلب.",
+      "en": "Contract Team uploads the termination contract/document and finalizes the request."
+    }
+  ],
+  "rules": [
+    {
+      "text": {
+        "ar": "يتم ملء حالة موافقة العميل تلقائياً بواسطة النظام.",
+        "en": "Client Approval is filled automatically by system."
+      },
+      "source": "1-Termination.pdf, page 8"
+    },
+    {
+      "text": {
+        "ar": "يعتمد توجيه الطلب في خطوات الموافقة تلقائياً على نوع الإنهاء المحدد.",
+        "en": "Depending on the termination type selected, the system automatically routes the request through the correct approval steps."
+      },
+      "source": "1-Termination.pdf, page 2"
+    }
+  ],
+  "features": [
+    {
+      "name": {
+        "ar": "إنشاء طلب إنهاء الخدمات",
+        "en": "Create Termination Request"
+      },
+      "howTo": {
+        "ar": "الذهاب إلى قسم العمليات من لوحة التحكم، اختيار موظفي العمليات، الضغط على إجراءات ثم اختيار إنشاء طلب قوى، ثم اختيار نوع الطلب وملء البيانات المطلوبة.",
+        "en": "Go to Operation from Dashboard, select Operation Employees, press actions from table, select Create Qiwa Request, select Termination Request type, fill the data, and press create."
+      },
+      "steps": [
+        {
+          "ar": "الذهاب إلى العمليات من لوحة التحكم.",
+          "en": "Go to Operation From Dashboard."
+        },
+        {
+          "ar": "اختيار موظفي العمليات.",
+          "en": "Select Operation Employee."
+        },
+        {
+          "ar": "الضغط على الإجراءات من الجدول ثم اختيار إنشاء طلب قوى.",
+          "en": "Press on the actions from the Table and select Create Qiwa Request."
+        },
+        {
+          "ar": "اختيار نوع الطلب (طلب إنهاء الخدمات) وملء البيانات المطلوبة ثم الضغط على إنشاء.",
+          "en": "Select Request Type as Termination Request, fill the data, and press Create."
+        }
+      ],
+      "figure": "f5",
+      "source": "1-Termination.pdf, page 7"
+    },
+    {
+      "name": {
+        "ar": "اعتماد طلب إنهاء الخدمات",
+        "en": "Approve Termination Request"
+      },
+      "howTo": {
+        "ar": "الانتقال إلى لوحة الموارد البشرية ثم قوى، فتح النافذة، اختيار موافقة الإنهاء من الجدول، ثم قيام مدير العمليات أو المساعد باتخاذ إجراء الاعتماد.",
+        "en": "Go to Human Resources Dashboard, select Qiwa, select Termination Approval from table, and Manager or Assistant can approve."
+      },
+      "steps": [
+        {
+          "ar": "الانتقال إلى لوحة الموارد البشرية ثم قوى.",
+          "en": "Go to Human Resources Dashboard and select Qiwa."
+        },
+        {
+          "ar": "تحديد طلب إنهاء الخدمات من الجدول.",
+          "en": "Select The Termination Approval From Table."
+        },
+        {
+          "ar": "إضافة الملاحظات والضغط على زر الاعتماد.",
+          "en": "Add remarks and click Approve."
+        }
+      ],
+      "figure": "f12",
+      "source": "1-Termination.pdf, page 12"
+    },
+    {
+      "name": {
+        "ar": "رفع عقد الإنهاء",
+        "en": "Upload Termination Contract"
+      },
+      "howTo": {
+        "ar": "يقوم قائد فريق العقود بتعيين الطلب لأحد أعضاء فريق العقود، ثم رفع العقد وإتمامه.",
+        "en": "Team leader assigns to team member, upload contract from actions, choose file, and upload."
+      },
+      "steps": [
+        {
+          "ar": "يقوم قائد الفريق بتعيين الطلب لعضو في فريق العقود.",
+          "en": "Contract Team leader assigns the request to a team member."
+        },
+        {
+          "ar": "الضغط على أيقونة الرفع وفتح نافذة إدخال العقد.",
+          "en": "Click upload and open the contract popup."
+        },
+        {
+          "ar": "اختيار عقد الإنهاء ثم الضغط على رفع الملف.",
+          "en": "Choose the terminated contract and click Upload File."
+        }
+      ],
+      "figure": "f16",
+      "source": "1-Termination.pdf, page 13"
+    }
+  ],
+  "fields": [
+    {
+      "name": "terminationType",
+      "label": {
+        "ar": "نوع الإنهاء",
+        "en": "Termination Type"
+      },
+      "type": "list",
+      "meaning": {
+        "ar": "سبب إنهاء خدمات الموظف.",
+        "en": "The reason for termination."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب اختيار أحد أنواع الإنهاء (المادة 53، المادة 74، المادة 80، المادة 77، طلب استقالة).",
+        "en": "Must select one of the termination types: Article 53, Article 74, Article 80, Article 77, Resignation Request."
+      },
+      "example": "Article 77",
+      "effect": {
+        "ar": "يحدد مسار الاعتماد في النظام.",
+        "en": "Determines the approval routing in the system."
+      },
+      "source": "1-Termination.pdf, page 8",
+      "needsConfirmation": false
+    },
+    {
+      "name": "clientApprovalStatus",
+      "label": {
+        "ar": "حالة موافقة العميل",
+        "en": "Client Approval Status"
+      },
+      "type": "read-only",
+      "meaning": {
+        "ar": "حالة موافقة العميل على الإنهاء.",
+        "en": "The client approval status for the termination."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يتم تعبئتها تلقائياً بواسطة النظام.",
+        "en": "Filled automatically by system."
+      },
+      "example": "Approved",
+      "effect": {
+        "ar": "يعرض حالة موافقة العميل الحالية للطلب.",
+        "en": "Displays current client approval status."
+      },
+      "source": "1-Termination.pdf, page 8",
+      "needsConfirmation": false
+    },
+    {
+      "name": "terminatedBy",
+      "label": {
+        "ar": "من تم الإنهاء بواسطة",
+        "en": "Terminated By"
+      },
+      "type": "list",
+      "meaning": {
+        "ar": "الجهة أو الشخص الذي قام بإنهاء الخدمات.",
+        "en": "The entity or person who initiated the termination."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب اختيار أحد الخيارات (Employee, FNRCO, Client).",
+        "en": "Must select from options like Employee, FNRCO, Client."
+      },
+      "example": "Employee",
+      "effect": {
+        "ar": "يحدد الجهة المسؤولة عن الإنهاء.",
+        "en": "Specifies who performed the termination."
+      },
+      "source": "1-Termination.pdf, page 9",
+      "needsConfirmation": false
+    },
+    {
+      "name": "lastWorkingDay",
+      "label": {
+        "ar": "آخر يوم عمل",
+        "en": "Last Working Day"
+      },
+      "type": "date",
+      "meaning": {
+        "ar": "آخر يوم عمل للموظف قبل الإنهاء.",
+        "en": "The employee's last working day."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب إدخال تاريخ صحيح بتنسيق يوم/شهر/سنة.",
+        "en": "Must enter a valid date."
+      },
+      "example": "2026-08-30",
+      "effect": {
+        "ar": "يحدد تاريخ انتهاء عمل الموظف.",
+        "en": "Sets the final working date for the employee."
+      },
+      "source": "1-Termination.pdf, page 7",
+      "needsConfirmation": false
+    },
+    {
+      "name": "uploadAttachedFile",
+      "label": {
+        "ar": "رفع ملف مرفق",
+        "en": "Upload Attached File"
+      },
+      "type": "file",
+      "meaning": {
+        "ar": "إرفاق المستندات الداعمة لإنهاء الخدمات.",
+        "en": "Upload supporting documents for the termination."
+      },
+      "required": "yes",
+      "validation": {
+        "ar": "يجب اختيار ملف مرفق.",
+        "en": "Must choose a file."
+      },
+      "example": "document.pdf",
+      "effect": {
+        "ar": "يحفظ المستندات الداعمة مع الطلب.",
+        "en": "Attaches documents to the request."
+      },
+      "source": "1-Termination.pdf, page 7",
+      "needsConfirmation": false
+    },
+    {
+      "name": "remark",
+      "label": {
+        "ar": "ملاحظة",
+        "en": "Remark"
+      },
+      "type": "text",
+      "meaning": {
+        "ar": "ملاحظات إضافية حول طلب الإنهاء.",
+        "en": "Additional remarks regarding the termination request."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "نص حر.",
+        "en": "Free text."
+      },
+      "example": "test remark",
+      "effect": {
+        "ar": "يوفر تفاصيل إضافية للمراجعين.",
+        "en": "Provides extra context for reviewers."
+      },
+      "source": "1-Termination.pdf, page 7",
+      "needsConfirmation": false
+    }
+  ]
+}

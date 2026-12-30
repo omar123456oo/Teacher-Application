@@ -11,7 +11,7 @@ const REQUIRED = { yes: 'required', no: 'optional', unknown: 'unknown' };
 
 const state = {
   ai: false, modules: [], drafts: [], mod: null, tab: 'learn', draftId: null,
-  figures: [], guide: null, videos: [], part: 'overview', video: null, chats: new Map(), result: null, player: null, edit: null,
+  figures: [], guide: null, videos: [], part: 'overview', voice: '', video: null, chats: new Map(), result: null, player: null, edit: null,
 };
 
 // All content goes in through textContent, so model output is never parsed as HTML.
@@ -422,7 +422,9 @@ function options(list, selected) {
   ];
 }
 
-const readyVideo = (part) => state.videos.find((v) => v.part === part && v.lang === lang());
+// The language of the videos: the one chosen, or the language of the page.
+const voiceLang = () => state.voice || lang();
+const readyVideo = (part) => state.videos.find((v) => v.part === part && v.lang === voiceLang());
 
 function explain(part) {
   state.part = part;
@@ -431,10 +433,10 @@ function explain(part) {
   if (!state.video) makeVideo(part);
 }
 
-function makeVideo(part, button) {
+function makeVideo(part, button, spoken = voiceLang()) {
   const { id } = state.mod;
   return run(button, 'videoMaking', async () => {
-    const video = await post(urlOf('/videos', id), { part, lang: lang() });
+    const video = await post(urlOf('/videos', id), { part, lang: spoken });
     if (state.mod?.id !== id) return;
     state.videos = [...state.videos.filter((v) => v.key !== video.key), video];
     state.video = video;
@@ -445,12 +447,15 @@ function makeVideo(part, button) {
 
 function videoPanel() {
   const select = el('select', { onchange: () => { state.part = select.value; } }, options(parts(), state.part));
+  const voice = el('select', { onchange: () => { state.voice = voice.value; remember('voice', voice.value); } },
+    [['ar', 'العربية'], ['en', 'English']].map(([value, textContent]) => el('option', { value, textContent, selected: value === voiceLang() })));
   const make = el('button', { className: 'primary', textContent: t('makeVideo') });
   make.onclick = () => makeVideo(select.value, make);
   const stage = el('div', { className: 'stage' });
   if (state.video) mountPlayer(stage, state.video);
   return [
-    el('div', { className: 'maker' }, el('label', {}, el('span', { textContent: t('videoPart') }), select), make),
+    el('div', { className: 'maker' }, el('label', {}, el('span', { textContent: t('videoPart') }), select),
+      el('label', { className: 'voice' }, el('span', { textContent: t('voiceLang') }), voice), make),
     state.video ? stage : null,
     state.videos.length ? [el('h3', { textContent: t('videoReady') }), el('ul', { className: 'shelf' }, state.videos.map((v) =>
       el('li', {}, el('button', {
@@ -496,7 +501,7 @@ async function mountPlayer(stage, video) {
     time.textContent = `${clock(now)} / ${clock(video.duration)}`;
   });
   const again = el('button', { className: 'quiet small', textContent: t('tryVoice') });
-  again.onclick = () => makeVideo(video.part, again);
+  again.onclick = () => makeVideo(video.part, again, video.lang);
   stage.append(player.canvas, el('div', { className: 'controls' }, play, seek, time, save),
     ...(video.audio ? [] : [el('p', { className: 'notice' }, t('noVoice'), ' ', again)]));
 }
@@ -675,11 +680,14 @@ $('#analyze').onsubmit = (event) => {
   data.append('links', form.elements.links.value);
   for (const file of form.elements.files.files) data.append('files', file);
   data.append('name', form.elements.name.value);
-  run(form.querySelector('button'), 'analyzing', async () => {
+  const whole = form.elements.whole.checked;
+  if (whole) for (const key of ['whole', 'username', 'password']) data.append(key, form.elements[key].value);
+  run(form.querySelector('button'), whole ? 'readingSystem' : 'analyzing', async () => {
     const draft = await api('api/analyze', { method: 'POST', body: data });
     form.reset();
     showFiles();
     await loadLists();
+    if (draft.system) toast(t(draft.system.left ? 'systemLeft' : 'systemRead', { n: draft.system.screens, left: draft.system.left }), 'good');
     if (await mayLeave()) showEdit({ id: draft.id, isDraft: true, data: draft });
   });
 };
@@ -734,5 +742,6 @@ addEventListener('beforeunload', (event) => { if (state.edit?.dirty) event.preve
 new ResizeObserver(moveMarker).observe($('#tabs'));
 document.fonts.addEventListener('loadingdone', moveMarker);
 
+try { if (['ar', 'en'].includes(localStorage.voice)) state.voice = localStorage.voice; } catch { /* storage is blocked */ }
 renderAll();
 Promise.all([api('api/status').then(({ ai }) => { state.ai = ai; }), loadLists()]).then(renderSide).catch((e) => toast(e.message));

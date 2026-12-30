@@ -74,6 +74,8 @@ aside h2 { font-size: 1rem; margin: 0 0 .5rem; }
 #analyze { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 #analyze .primary { width: 100%; }
 #analyze label > small { display: block; color: var(--soft); margin-top: .25rem; }
+.check { display: flex; gap: .6rem; align-items: start; } .check input { flex: none; width: 1.2rem; height: 1.2rem; margin: .3rem 0 0; accent-color: var(--main); } .check > span { margin: 0; }
+#system-login { display: none; } #analyze:has([name="whole"]:checked) #system-login { display: block; } .hint { font-size: .85rem; line-height: 1.6; }
 .drop { position: relative; padding: 1.25rem .75rem; text-align: center; border: 2px dashed var(--line); border-radius: 10px; transition: border-color .2s, background-color .2s; }
 .drop strong, .drop small { display: block; white-space: pre-line; overflow-wrap: anywhere; }
 .drop small { color: var(--soft); }
@@ -253,7 +255,7 @@ figcaption { color: var(--soft); font-size: .9rem; margin-top: .35rem; }
 table { width: 100%; min-width: 36rem; border-collapse: collapse; } th, td { text-align: start; vertical-align: top; padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--line); }
 [dir="rtl"] :is(th, td) { padding: .6rem 0 .6rem .75rem; } td:nth-child(3) { white-space: nowrap; }
 
-.maker { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1.5rem; } .maker label { flex: 1 1 18rem; margin: 0; }
+.maker { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1.5rem; } .maker label { flex: 1 1 18rem; margin: 0; } .maker .voice { flex: 0 1 11rem; }
 .stage { margin-bottom: 2rem; min-height: 12rem; } .stage canvas { display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer; background: #16245c; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; } .controls .primary { min-width: 8rem; }
 .controls input { flex: 1 1 10rem; width: auto; padding: 0; border: 0; accent-color: var(--main); background: none; } output { font-variant-numeric: tabular-nums; direction: ltr; }

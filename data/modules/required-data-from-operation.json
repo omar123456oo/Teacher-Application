@@ -1,0 +1,245 @@
+{
+  "id": "required-data-from-operation",
+  "name": {
+    "ar": "بيانات مطلوبة من العمليات",
+    "en": "Required Data From Operation"
+  },
+  "purpose": {
+    "ar": "إدارة وتتبع طلب الحصول على البيانات المطلوبة من قسم العمليات وتأكيد العميل.",
+    "en": "Manage and track data requests from the Operations department and client confirmation."
+  },
+  "roles": [
+    {
+      "name": {
+        "ar": "فريق الموارد البشرية SAP",
+        "en": "HR SAP Team"
+      },
+      "can": {
+        "ar": "بدء الطلب ومتابعة خطوة البيانات المطلوبة وتسجيل نص إتمام الطلب.",
+        "en": "Initiate request, manage required data step, and enter request completion text."
+      }
+    },
+    {
+      "name": {
+        "ar": "العمليات",
+        "en": "Operations"
+      },
+      "can": {
+        "ar": "تقديم تأكيد العميل بواسطة إرفاق ملف وإدخال نص التأكيد.",
+        "en": "Provide client confirmation by uploading files and submitting confirmation text."
+      }
+    }
+  ],
+  "workflow": [
+    {
+      "ar": "1. فريق الموارد البشرية SAP: بيانات مطلوبة من العمليات (اختياري - 4 ساعات).",
+      "en": "1. HR SAP Team: Required Data From Operation (Optional - 4 hours)."
+    },
+    {
+      "ar": "2. العمليات: تأكيد من العميل (مطلوب - 4 ساعات).",
+      "en": "2. Operations: Confirmation From Client (Required - 4 hours)."
+    }
+  ],
+  "rules": [
+    {
+      "text": {
+        "ar": "إجمالي الوقت المقدر لإنجاز الطلب هو يوم واحد.",
+        "en": "Total estimated time to complete the request is 1 Day."
+      },
+      "source": "1-Required_Data_From_Operation.pdf"
+    },
+    {
+      "text": {
+        "ar": "لا يوجد دورة موافقة مهيأة لنوع الطلب هذا.",
+        "en": "No approval cycle configured for this request type."
+      },
+      "source": "1-Required_Data_From_Operation.pdf"
+    },
+    {
+      "text": {
+        "ar": "خطوة فريق الموارد البشرية SAP مدتها المقدرة 4 ساعات وهي اختيارية.",
+        "en": "HR SAP Team step has an estimated time of 4 hours and is optional."
+      },
+      "source": "1-Required_Data_From_Operation.pdf"
+    },
+    {
+      "text": {
+        "ar": "خطوة العمليات مدتها المقدرة 4 ساعات وهي مطلوبة.",
+        "en": "Operations step has an estimated time of 4 hours and is required."
+      },
+      "source": "1-Required_Data_From_Operation.pdf"
+    }
+  ],
+  "features": [
+    {
+      "name": {
+        "ar": "عرض تدفق الاعتماد والتنفيذ",
+        "en": "View Approval & Execution Flow"
+      },
+      "howTo": {
+        "ar": "مراجعة سير العمل والمراحل والمدد الزمنية المقدرة لكل فريق.",
+        "en": "Review the workflow, stages, and estimated time for each team."
+      },
+      "steps": [
+        {
+          "ar": "افتح شاشة طلب البيانات المطلوبة من العمليات.",
+          "en": "Open the Required Data From Operation request screen."
+        },
+        {
+          "ar": "استعرض خطوات التدفق والمدد الزمنية المحددة لكل خطوة.",
+          "en": "Review the execution flow steps and designated time for each step."
+        }
+      ],
+      "figure": "f1",
+      "source": "1-Required_Data_From_Operation.pdf"
+    },
+    {
+      "name": {
+        "ar": "تعبئة مدخلات الطلب",
+        "en": "Fill Request Inputs"
+      },
+      "howTo": {
+        "ar": "إدخال البيانات المطلوبة وإرفاق الملفات بحسب قائمة التحقق الخاصة بكل فريق.",
+        "en": "Enter the required data and upload files according to each team's checklist."
+      },
+      "steps": [
+        {
+          "ar": "انتقل إلى جدول المدخلات في أسفل الشاشة.",
+          "en": "Navigate to the Inputs table at the bottom of the screen."
+        },
+        {
+          "ar": "قم بإرفاق ملف تأكيد العميل وتعبئة النص في قائمة تحقق العمليات.",
+          "en": "Attach the Client Confirmation file and enter the text for Operations checklist."
+        },
+        {
+          "ar": "أدخل نص إتمام الطلب في قائمة تحقق فريق الموارد البشرية SAP.",
+          "en": "Enter Request Done text for the HR SAP Team checklist."
+        }
+      ],
+      "figure": "f1",
+      "source": "1-Required_Data_From_Operation.pdf"
+    }
+  ],
+  "fields": [
+    {
+      "name": "initiating_department",
+      "label": {
+        "ar": "القسم المنشئ",
+        "en": "Initiating Department"
+      },
+      "type": "read-only",
+      "meaning": {
+        "ar": "اسم القسم الذي ينشئ الطلب.",
+        "en": "The department initiating the request."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "يعرض النص تلقائياً من النظام.",
+        "en": "Automatically displayed by the system."
+      },
+      "example": "HR SAP Team",
+      "effect": {
+        "ar": "تحديد القسم المسؤول عن إنشاء الطلب.",
+        "en": "Identifies the department initiating the request."
+      },
+      "source": "1-Required_Data_From_Operation.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "total_estimated_time",
+      "label": {
+        "ar": "إجمالي الوقت المقدر",
+        "en": "Total Estimated Time"
+      },
+      "type": "read-only",
+      "meaning": {
+        "ar": "الوقت الكلي المقدر لإتمام الطلب.",
+        "en": "Total expected time to complete the request."
+      },
+      "required": "no",
+      "validation": {
+        "ar": "عرض القيمة الزمنية المحددة.",
+        "en": "Displays the configured time value."
+      },
+      "example": "1 Day",
+      "effect": {
+        "ar": "توضيح المدة الزمنية الكلية المتاحة لإنجاز الطلب.",
+        "en": "Shows the total duration allocated for the request."
+      },
+      "source": "1-Required_Data_From_Operation.pdf",
+      "needsConfirmation": false
+    },
+    {
+      "name": "client_confirmation_file",
+      "label": {
+        "ar": "تأكيد العميل (ملف)",
+        "en": "Client Confirmation (File)"
+      },
+      "type": "file",
+      "meaning": {
+        "ar": "ملف مرفق لتأكيد العميل ضمن قائمة تحقق قسم العمليات.",
+        "en": "Attached file for client confirmation under Operations checklist."
+      },
+      "required": "unknown",
+      "validation": {
+        "ar": "تحميل ملف مقبول.",
+        "en": "Upload a valid file."
+      },
+      "example": "confirmation.pdf",
+      "effect": {
+        "ar": "إرفاق وثيقة تأكيد العميل في النظام.",
+        "en": "Attaches the client confirmation document to the request."
+      },
+      "source": "1-Required_Data_From_Operation.pdf",
+      "needsConfirmation": true
+    },
+    {
+      "name": "client_confirmation_text",
+      "label": {
+        "ar": "تأكيد العميل (نص)",
+        "en": "Client Confirmation (Text)"
+      },
+      "type": "text",
+      "meaning": {
+        "ar": "نص توضيحي لتأكيد العميل ضمن قائمة تحقق قسم العمليات.",
+        "en": "Text description for client confirmation under Operations checklist."
+      },
+      "required": "unknown",
+      "validation": {
+        "ar": "إدخال نص مقبول.",
+        "en": "Enter valid text."
+      },
+      "example": "Confirmed by client",
+      "effect": {
+        "ar": "تسجيل ملاحظات تأكيد العميل نصياً.",
+        "en": "Records text notes for client confirmation."
+      },
+      "source": "1-Required_Data_From_Operation.pdf",
+      "needsConfirmation": true
+    },
+    {
+      "name": "request_done",
+      "label": {
+        "ar": "تم الطلب",
+        "en": "Request Done"
+      },
+      "type": "text",
+      "meaning": {
+        "ar": "نص تأكيد إكمال الطلب ضمن قائمة تحقق فريق الموارد البشرية SAP.",
+        "en": "Text confirming completion under HR SAP Team checklist."
+      },
+      "required": "unknown",
+      "validation": {
+        "ar": "إدخال نص مقبول.",
+        "en": "Enter valid text."
+      },
+      "example": "Completed",
+      "effect": {
+        "ar": "توثيق إتمام الطلب من قبل فريق الموارد البشرية SAP.",
+        "en": "Documents request completion by the HR SAP Team."
+      },
+      "source": "1-Required_Data_From_Operation.pdf",
+      "needsConfirmation": true
+    }
+  ]
+}

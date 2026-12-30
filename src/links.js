@@ -51,15 +51,20 @@ function parseLink(text) {
   return url;
 }
 
-function request(url, { allowPrivate, accept }) {
-  const host = url.hostname.replace(/^\[|\]$/g, '');
-  if (!allowPrivate && net.isIP(host) && isPrivate(host)) return Promise.reject(privateError());
-  // The address is checked when connecting, so a name cannot point elsewhere after the check.
+// Where to connect for a host name. The address is checked when connecting, so a name cannot point elsewhere after the check.
+function guard(hostname, allowPrivate) {
+  const host = hostname.replace(/^\[|\]$/g, '');
+  if (!allowPrivate && net.isIP(host) && isPrivate(host)) throw privateError();
   const lookup = (name, options, done) => dns.lookup(name, { ...options, all: true }, (err, found) => {
     if (err) return done(err);
     if (!allowPrivate && found.some((a) => isPrivate(a.address))) return done(privateError());
     return options.all ? done(null, found) : done(null, found[0].address, found[0].family);
   });
+  return { host, lookup };
+}
+
+async function request(url, { allowPrivate, accept }) {
+  const { lookup } = guard(url.hostname, allowPrivate);
   return new Promise((resolve, reject) => {
     const req = (url.protocol === 'https:' ? https : http).get(url, {
       lookup,
@@ -184,7 +189,7 @@ async function readLink(link, { allowPrivate = false } = {}) {
   if (type === 'text/html' || type === 'application/xhtml+xml') {
     const { title, text, pictures } = pageText(decode(data, charset), url);
     if (text.length < MIN_TEXT) {
-      throw linkError('لا يوجد نص كافٍ في الصفحة. قد تحتاج تسجيل دخول أو تعمل بـ JavaScript. احفظها PDF وارفعها / The page has too little text. It may need a login or JavaScript. Save it as PDF and upload it');
+      throw Object.assign(linkError('لا يوجد نص كافٍ في الصفحة. قد تحتاج تسجيل دخول أو تعمل بـ JavaScript. احفظها PDF وارفعها / The page has too little text. It may need a login or JavaScript. Save it as PDF and upload it'), { code: 'NEEDS_BROWSER' });
     }
     const body = Buffer.from(`Page: ${title}\nLink: ${url.href}\n\n${text}`);
     return [{ title, ext: '.txt', data: body }, ...await readPictures(pictures, { allowPrivate }, MAX_BYTES / 2)];
@@ -194,4 +199,4 @@ async function readLink(link, { allowPrivate = false } = {}) {
   return [{ title: name, ext: TYPES[type], data: TYPES[type] === '.txt' ? Buffer.from(decode(data, charset)) : data }];
 }
 
-module.exports = { readLink, isPrivate, pageText };
+module.exports = { readLink, isPrivate, pageText, parseLink, linkError, guard };

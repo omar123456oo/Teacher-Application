@@ -6,7 +6,8 @@ const multer = require('multer');
 const { isId, cleanModule, checkTargets } = require('./validate');
 const { writeJson, readJson, moveDir } = require('./files');
 const { readFigures } = require('./figures');
-const { readLink } = require('./links');
+const { readLink, parseLink } = require('./links');
+const { createCrawler } = require('./crawl');
 const { createStudio, findPart } = require('./studio');
 const { createTools } = require('./agent');
 
@@ -45,7 +46,7 @@ const keepAlive = (every) => (req, res, next) => {
   next();
 };
 
-function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs = 15_000 }) {
+function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs = 15_000, crawl = createCrawler() }) {
   const dirs = {
     modules: path.join(dataDir, 'modules'),
     drafts: path.join(dataDir, 'drafts'),
@@ -185,14 +186,39 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs 
     const name = String(req.body?.name || '').trim().slice(0, 120);
     const links = String(req.body?.links || '').split(/\s+/).filter(Boolean);
     if (links.length > MAX_LINKS) throw new HttpError(400, `${MAX_LINKS} روابط كحد أقصى / At most ${MAX_LINKS} links`);
-    res.json(await analyze(req.files, { name, links, id: name && await findByName(name) }));
+    const whole = req.body?.whole === 'yes';
+    const username = String(req.body?.username || '').trim();
+    const password = String(req.body?.password || '');
+    if (Boolean(username) !== Boolean(password)) {
+      throw new HttpError(400, 'اكتب اسم المستخدم وكلمة المرور معًا / Enter both the user name and the password');
+    }
+    if ((whole || username) && links.length !== 1) {
+      throw new HttpError(400, 'لقراءة سيستم كامل أو الدخول بحساب ضع رابطًا واحدًا / To read a whole system or to log in, enter one link');
+    }
+    // The login is used for this reading only. It is not saved, logged or sent to Gemini.
+    const login = username ? { username, password } : null;
+    res.json(await analyze(req.files, { name, links, whole, login, id: name && await findByName(name) }));
   });
 
   app.post('/api/modules/:id/analyze', requireAi, upload.array('files'), slow, async (req, res) => {
     res.json(await analyze(req.files, { id: req.params.id }));
   });
 
-  async function analyze(files = [], { id: knownId, name = '', links = [] }) {
+  // Reads a link as a page or a file, and in a browser when it needs one.
+  async function readSource(link, { whole, login }, summary) {
+    const options = { allowPrivate: allowPrivateLinks };
+    const inBrowser = async () => {
+      const { sources, summary: read } = await crawl(parseLink(link).href, { ...options, whole, login });
+      if (whole) Object.assign(summary, read);
+      return sources;
+    };
+    if (!whole && !login) {
+      return readLink(link, options).catch((err) => { if (err.code === 'NEEDS_BROWSER') return inBrowser(); throw err; });
+    }
+    return inBrowser().catch((err) => { if (err.code === 'NOT_A_PAGE') return readLink(link, options); throw err; });
+  }
+
+  async function analyze(files = [], { id: knownId, name = '', links = [], whole = false, login = null }) {
     if (!files.length && !links.length) {
       throw new HttpError(400, 'أضف ملفًا أو رابطًا واحدًا على الأقل / Add at least one file or link');
     }
@@ -203,7 +229,9 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs 
       if (!MIME[ext]) throw new HttpError(415, `نوع غير مدعوم / Unsupported type: ${ext || original}`);
       return { title: path.basename(original, path.extname(original)), ext, data: f.buffer };
     });
-    const linked = (await Promise.all(links.map((link) => readLink(link, { allowPrivate: allowPrivateLinks })))).flat();
+    const system = {};
+    const linked = [];
+    for (const link of links) linked.push(...await readSource(link, { whole, login }, system));
     const sources = [...uploaded, ...linked];
     if (sources.reduce((sum, f) => sum + f.data.length, 0) > MAX_BYTES) {
       throw new HttpError(413, `مجموع الملفات والروابط أكبر من ${MAX_MB}MB / Files and links exceed ${MAX_MB}MB`);
@@ -219,6 +247,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false, heartbeatMs 
     const id = knownId || await newId(draft.name);
     draft.id = id;
     draft.agent = found.agent;
+    if (system.screens) draft.system = system;
 
     // Kept apart from the approved materials until the draft is approved.
     const dir = path.join(dirs.drafts, id);
