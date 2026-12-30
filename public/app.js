@@ -1,6 +1,7 @@
 import { t, tx, lang, other, message, translatePage } from './i18n.js';
 import { createPlayer } from './player.js';
 import { createEditor } from './editor.js';
+import './intro.js';
 import './scene.js';
 
 const $ = (selector) => document.querySelector(selector);

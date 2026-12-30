@@ -293,3 +293,9 @@ test('scene times stay in order without pauses', () => {
   assert.strictEqual(duration, 4);
   assert.ok(starts[0] === 0 && starts[1] < starts[2] && starts[2] < 4);
 });
+
+test('accepts uploads up to 50MB in total and refuses more', async () => {
+  const mb = (n) => 'x'.repeat(n * 1024 * 1024);
+  assert.strictEqual((await upload(mb(49), 'big.txt')).status, 200);
+  assert.strictEqual((await upload(mb(51), 'huge.txt')).status, 413);
+});

@@ -14,7 +14,8 @@ const MIME = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.pdf': 'application/pdf', '.txt': 'text/plain', '.md': 'text/plain', '.json': 'text/plain',
 };
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_MB = 50; // Gemini reads PDF files up to 50MB
+const MAX_BYTES = MAX_MB * 1024 * 1024;
 const MAX_LINKS = 5;
 const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost']);
 
@@ -184,7 +185,7 @@ function createApp({ ai, store, dataDir, allowPrivateLinks = false }) {
     const linked = (await Promise.all(links.map((link) => readLink(link, { allowPrivate: allowPrivateLinks })))).flat();
     const sources = [...uploaded, ...linked];
     if (sources.reduce((sum, f) => sum + f.data.length, 0) > MAX_BYTES) {
-      throw new HttpError(413, 'مجموع الملفات والروابط أكبر من 10MB / Files and links exceed 10MB');
+      throw new HttpError(413, `مجموع الملفات والروابط أكبر من ${MAX_MB}MB / Files and links exceed ${MAX_MB}MB`);
     }
     const materials = sources.map(({ title, ext, data }, i) => {
       const stem = title.replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 60);
